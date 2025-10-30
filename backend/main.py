@@ -25,17 +25,26 @@ load_dotenv()
 
 app = FastAPI()
 
-# CORS setup
+# CORS setup - Allow Docker container communication
 origins = [
-    "http://localhost:5173",  # your React dev server
-    "http://localhost:3000",  # if you use other ports
+    "http://localhost:5173",  # React dev server
+    "http://localhost:3000",  # Alternative React port
+    "http://localhost",       # Docker frontend
+    "http://localhost:80",    # Docker frontend with port
+    "http://frontend",        # Docker service name
+    "http://frontend:80",     # Docker service with port
 ]
+
+# Get additional origins from environment variable
+additional_origins = os.environ.get("ALLOWED_ORIGINS", "")
+if additional_origins:
+    origins.extend(additional_origins.split(","))
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["*"],      # GET, POST, PUT, DELETE
+    allow_methods=["*"],      # GET, POST, PUT, DELETE, PATCH
     allow_headers=["*"],
 )
 
@@ -53,6 +62,35 @@ supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 # Initialize scheduler
 scheduler = TaskScheduler()
+
+# Health check endpoint for Docker
+@app.get("/health")
+async def health_check():
+    """
+    Health check endpoint for Docker container monitoring.
+    """
+    return {
+        "status": "healthy",
+        "service": "taskzen-backend",
+        "timestamp": datetime.now().isoformat()
+    }
+
+# Root endpoint
+@app.get("/")
+async def root():
+    """
+    Root endpoint to verify API is running.
+    """
+    return {
+        "message": "TaskZen API is running",
+        "version": "1.0.0",
+        "endpoints": {
+            "health": "/health",
+            "tasks": "/tasks",
+            "schedule": "/schedule",
+            "import": "/import-ics"
+        }
+    }
 
 # Routes
 @app.get("/tasks")

@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  backend:
+    image: n01c3/taskzen_backend:latest
+    container_name: taskzen_backend
+    ports:
+      - "8000:8000"
+    restart: always
+
+  frontend:
+    image: n01c3/taskzen_frontend:latest
+    container_name: taskzen_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: always

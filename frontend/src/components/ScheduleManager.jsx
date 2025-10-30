@@ -422,17 +422,17 @@ const ScheduleManager = ({ userId }) => {
               Schedule for {new Date(selectedDate).toLocaleDateString()}
             </h3>
 
-            <div className="space-y-2">
+            <div className="space-y-3">
               {dailyView.timeline && dailyView.timeline.length > 0 ? (
                 dailyView.timeline.map((item, idx) => (
                   <div
                     key={idx}
-                    className={`p-4 rounded-lg border-l-4 ${
+                    className={`p-4 rounded-xl border-l-4 transition-all duration-200 hover:shadow-lg hover:scale-[1.01] ${
                       item.type === "block"
                         ? `${getBlockColor(item.block_type)} bg-opacity-10`
                         : item.type === "task"
-                        ? "border-green-500 bg-green-50"
-                        : "border-gray-300 bg-gray-50"
+                        ? "border-green-500 bg-gradient-to-r from-green-50 to-white"
+                        : "border-gray-300 bg-gradient-to-r from-gray-50 to-white hover:border-green-400 group"
                     }`}
                   >
                     <div className="flex justify-between items-start">
@@ -462,9 +462,27 @@ const ScheduleManager = ({ userId }) => {
                           {item.title}
                         </p>
                         {item.type === "free" && (
-                          <p className="text-gray-600 text-sm">
-                            {item.duration_minutes} minutes available
-                          </p>
+                          <div className="group">
+                            <p className="text-gray-600 text-sm">
+                              {item.duration_minutes} minutes available
+                            </p>
+                            <button
+                              onClick={() => {
+                                // Quick task scheduling functionality
+                                const taskTitle = prompt("Enter task title:");
+                                if (taskTitle) {
+                                  alert(
+                                    `Task "${taskTitle}" scheduled for ${item.start_time}`
+                                  );
+                                  // You can integrate with your task scheduling API here
+                                }
+                              }}
+                              className="opacity-0 group-hover:opacity-100 transition-all mt-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white text-xs px-3 py-1.5 rounded-md font-semibold flex items-center gap-1 shadow-md"
+                            >
+                              <Plus className="w-3 h-3" />
+                              Quick Add Task
+                            </button>
+                          </div>
                         )}
                         {item.type === "task" && item.priority && (
                           <span

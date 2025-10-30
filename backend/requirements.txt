@@ -1,0 +1,20 @@
+# TaskZen Backend Requirements
+# FastAPI and server
+fastapi[all]>=0.116.1
+uvicorn>=0.35.0
+
+# Database and ORM
+sqlalchemy>=2.0.43
+supabase>=2.18.1
+
+# Utilities
+python-dotenv>=1.1.1
+icalendar>=6.0.0
+python-dateutil>=2.8.2
+
+# Additional dependencies for FastAPI[all]
+# These are typically included but listed for clarity:
+# - pydantic
+# - starlette
+# - typing-extensions
+pytz
