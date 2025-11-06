@@ -15,7 +15,7 @@ const TaskAnalytics = ({ userId }) => {
   const [loading, setLoading] = useState(true);
   const [timeRange, setTimeRange] = useState("week"); // week, month, year
 
-  const API_BASE = "http://localhost:8000";
+  const API_BASE = "/api";
 
   useEffect(() => {
     fetchAnalytics();

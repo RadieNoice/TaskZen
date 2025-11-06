@@ -20,7 +20,7 @@ const CalendarImport = ({ userId, onImportComplete }) => {
   const [mergeStrategy, setMergeStrategy] = useState("skip_duplicates");
   const [skipAllDay, setSkipAllDay] = useState(true);
 
-  const API_BASE = "http://localhost:8000";
+  const API_BASE = "/api";
 
   const handleFileSelect = (event) => {
     const file = event.target.files[0];

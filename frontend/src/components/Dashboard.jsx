@@ -44,7 +44,7 @@ const Dashboard = () => {
     focusDuration: 25,
   });
 
-  const API_BASE = "http://localhost:8000";
+  const API_BASE = "/api";
 
   // Mood/energy options
   const moods = [
@@ -1056,10 +1056,6 @@ const Dashboard = () => {
                     >
                       <CalendarDays className="w-4 h-4 group-hover:scale-110 transition-transform" />
                       Schedule Today's Tasks
-                    </button>
-                    <button className="w-full bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white py-2.5 px-4 rounded-lg transition-all hover:shadow-lg text-sm font-bold flex items-center justify-center gap-2 group">
-                      <Zap className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                      AI Recommendations
                     </button>
                     <button
                       onClick={() => setActiveTab("analytics")}

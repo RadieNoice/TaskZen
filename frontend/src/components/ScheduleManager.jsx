@@ -26,7 +26,7 @@ const ScheduleManager = ({ userId }) => {
   const [dailyView, setDailyView] = useState(null);
   const [showImport, setShowImport] = useState(false);
 
-  const API_BASE = "http://localhost:8000";
+  const API_BASE = "/api";
 
   // Form state for new schedule block
   const [newBlock, setNewBlock] = useState({
